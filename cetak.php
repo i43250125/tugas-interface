@@ -1,6 +1,6 @@
 <?php
-
-interface cetak{
+#penggunaaan Interface
+interface Cetak {
     public function cetakstruk();
 }
 ?>

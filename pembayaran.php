@@ -1,16 +1,44 @@
 <?php
-
-abstract class pembayaran {
+// Kelas induk untuk pembayaran
+class Pembayaran {
     protected $jumlah;
+    protected $diskonPersen = 0;
 
-    public function __construct($jumlah) {
-        $this ->jumlah = $jumlah;
+    public function setJumlah($nilai) {
+        $this->jumlah = $nilai >= 0 ? $nilai : 0;
     }
 
-    abstract public function prosespembayaran();
-
-    public function validasi () {
-        return $this ->jumlah > 0;
+    public function hitungDiskon() {
+        return $this->jumlah * ($this->diskonPersen / 100);
     }
+
+    public function hitungTotal() {
+        return $this->jumlah - $this->hitungDiskon();
+    }
+
+    public function getDiskon() {
+        return $this->diskonPersen;
+    }
+}
+
+// Kelas masing-masing metode dengan diskon berbeda
+class TransferBank extends Pembayaran {
+    protected $diskonPersen = 6; // Diskon 6%
+}
+
+class VirtualAccount extends Pembayaran {
+    protected $diskonPersen = 7; // Diskon 7%
+}
+
+class QRIS extends Pembayaran {
+    protected $diskonPersen = 5; // Diskon 5%
+}
+
+class EWallet extends Pembayaran {
+    protected $diskonPersen = 4; // Diskon 4%
+}
+
+class COD extends Pembayaran {
+    protected $diskonPersen = 0; // Tidak ada diskon
 }
 ?>

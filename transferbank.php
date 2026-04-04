@@ -1,19 +1,21 @@
 <?php
-require_once 'Pembayaran.php';
-require_once 'Cetak.php';
+class TransferBank {
+    // Deklarasi properti dengan akses modifier yang jelas
+    private $jumlah;
 
-#Penggunaan Class Transfer Bank dari Extend
-class TransferBank extends Pembayaran implements Cetak {
-
-    public function prosesPembayaran() {
-        if ($this->validasi()) {
-            return "Transfer Bank sebesar Rp {$this->jumlah}";
+    // Fungsi untuk mengatur nilai jumlah
+    public function setJumlah($nilai) {
+        // Validasi agar nilai tidak negatif
+        if ($nilai >= 0) {
+            $this->jumlah = $nilai;
+        } else {
+            $this->jumlah = 0;
         }
-        return "Jumlah tidak valid";
     }
 
-    public function cetakStruk() {
-        return "Struk Transfer Bank: Rp {$this->jumlah}";
+    // Fungsi untuk mengambil nilai jumlah
+    public function getJumlah() {
+        return $this->jumlah;
     }
 }
 ?>
